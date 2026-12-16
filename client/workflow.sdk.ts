@@ -28,7 +28,7 @@ const claudeModel = languageModel({
   version: 1,
   config: {
     name: 'Claude via OpenRouter',
-    parameters: { model: 'anthropic/claude-sonnet-4.6', options: { temperature: 0, maxRetries: 2 } },
+    parameters: { model: 'anthropic/claude-haiku-5.5', options: { temperature: 0, maxRetries: 2 } },
     credentials: { openRouterApi: newCredential('OpenRouter') }
   }
 });
