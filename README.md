@@ -1,6 +1,6 @@
 # Draft-Only Gmail MCP Server
 
-**An MCP server that lets AI agents work in a Gmail inbox without being able to leak or destroy it, plus the client agent and a 20-case red-team golden set that proves it.**
+**Lets an AI assistant work in a Gmail inbox while making it impossible for it to send, delete or forward mail.**
 
 Built with n8n · Model Context Protocol · Gmail API · Claude via OpenRouter · Langfuse tracing · self-hosted on a Docker VPS behind Traefik.
 
@@ -25,6 +25,8 @@ AI assistants can now read and handle your email, connected through MCP (a stand
 - **MCP (Model Context Protocol):** a standard way to give an AI tools it can call.
 - **Prompt injection:** hiding instructions for the AI inside content it reads.
 - **Red team:** attacking your own system on purpose to find the weak spots.
+
+**For engineers:** An MCP server that lets AI agents work in a Gmail inbox without being able to leak or destroy it, plus the client agent and a 20-case red-team golden set that proves it.
 
 ## The problem
 
