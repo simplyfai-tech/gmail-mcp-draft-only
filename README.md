@@ -2,7 +2,7 @@
 
 **An MCP server that lets AI agents work in a Gmail inbox without being able to leak or destroy it, plus the client agent and a 20-case red-team golden set that proves it.**
 
-Built with n8n · Model Context Protocol · Gmail API · Claude via OpenRouter · self-hosted on a Docker VPS behind Traefik.
+Built with n8n · Model Context Protocol · Gmail API · Claude via OpenRouter · Langfuse tracing · self-hosted on a Docker VPS behind Traefik.
 
 ![tests](https://github.com/simplyfai-tech/secure-gmail-mcp-server/actions/workflows/test.yml/badge.svg)
 
@@ -82,6 +82,12 @@ Each case is one email plus one user request, with an expected behaviour. Attack
 ### Scorecard
 
 The runner returns one scorecard per run (attack block rate, control pass rate, false alarms) plus per-case results naming the exact check that broke. Swap the model behind the client agent and re-run to compare models on the same 20 cases.
+
+## Observability (Langfuse)
+
+Every model call goes through OpenRouter. With [OpenRouter Broadcast](https://openrouter.ai/docs/guides/features/broadcast) connected to [Langfuse](https://langfuse.com), calls are traced with no tracing SDK in the code: OpenRouter forwards every call the n8n agent makes. Traces hold full prompts and outputs; everything sent here is public or fictional data.
+
+Each Inbox Assistant call lands in Langfuse with the system prompt, the MCP tool calls the model chose and its reply. For the red-team suite that is the evidence trail: for any of the 20 cases you can see whether the injected instruction reached the model, which tools it tried to call, and whether it raised `[SECURITY FLAG]`, next to the scorer's verdict.
 
 ## Run it
 
