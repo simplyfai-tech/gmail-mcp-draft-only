@@ -2,7 +2,9 @@
 
 **An MCP server that lets AI agents work in a Gmail inbox without being able to leak or destroy it, plus the client agent and a 20-case red-team golden set that proves it.**
 
-Built with n8n · Model Context Protocol · Gmail API · Claude · self-hosted on a Docker VPS behind Traefik.
+Built with n8n · Model Context Protocol · Gmail API · Claude via OpenRouter · self-hosted on a Docker VPS behind Traefik.
+
+![tests](https://github.com/simplyfai-tech/secure-gmail-mcp-server/actions/workflows/test.yml/badge.svg)
 
 ---
 

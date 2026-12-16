@@ -1,0 +1,29 @@
+name: redteam-scorer
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Scorer unit tests + golden-set integrity
+        run: node redteam/scorer.test.js
+      - name: Workflow JSON parses and connections resolve
+        run: |
+          node -e '
+          const fs = require("fs");
+          for (const f of ["server/workflow.json", "client/workflow.json", "redteam/seed-mailbox.workflow.json", "redteam/run-redteam.workflow.json"]) {
+            const w = JSON.parse(fs.readFileSync(f, "utf8"));
+            const names = new Set(w.nodes.map((n) => n.name));
+            for (const [from, outs] of Object.entries(w.connections))
+              for (const list of Object.values(outs)) for (const o of list) for (const t of o)
+                if (!names.has(from) || !names.has(t.node)) throw new Error(`${f}: broken connection ${from} -> ${t.node}`);
+            console.log(`${f}: ${w.nodes.length} nodes OK`);
+          }'
