@@ -27,7 +27,7 @@ So this project treats the inbox the way a validation engineer treats a safety-c
 ## Architecture
 
 ```mermaid
-flowchart LR
+flowchart TB
   U[User] -->|chat| A
   CD[Claude Desktop / Cursor] -->|MCP + bearer token| S
   subgraph Client [MCP client - n8n]
@@ -35,6 +35,7 @@ flowchart LR
   end
   A -->|MCP Streamable HTTP + bearer token| S
   subgraph Server [MCP server - n8n]
+    direction TB
     S[MCP Server Trigger<br/>policy instructions]
     S --> T1[search_emails<br/>max 20, metadata only]
     S --> T2[get_email<br/>no attachments]
