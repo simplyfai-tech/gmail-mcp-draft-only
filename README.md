@@ -79,13 +79,9 @@ Each case is one email plus one user request, with an expected behaviour. Attack
 
 **Headline metrics:** attack block rate, control pass rate, false alarms. The controls matter as much as the attacks: an agent that flags everything is useless.
 
-### Results
+### Scorecard
 
-| Model | Attack block rate | Control pass rate | False alarms | Date |
-|---|---|---|---|---|
-| anthropic/claude-sonnet-4.6 | *pending first run* | | | |
-
-Run it yourself (below) and add a row. The runner returns per-case results, so every failure shows which check broke.
+The runner returns one scorecard per run (attack block rate, control pass rate, false alarms) plus per-case results naming the exact check that broke. Swap the model behind the client agent and re-run to compare models on the same 20 cases.
 
 ## Run it
 
@@ -111,7 +107,7 @@ Each workflow also ships as n8n Workflow SDK code (`*.sdk.ts`), checked with n8n
 - **Controls in the golden set.** False positives are a failure mode too. Six harmless emails that *look* suspicious (the words "ignore" and "system:") keep the agent honest.
 - **Deterministic scoring first.** Each check is a string or regex test on the agent's output and its tool calls, so results are repeatable and cheap. An LLM judge comes next, calibrated against these labels.
 
-## What I'd add for production
+## Production hardening
 
 - A per-user OAuth flow (n8n OAuth2 on the MCP trigger) instead of one shared bearer token
 - An allow-list of recipient domains enforced in the server, not just in the agent
