@@ -124,7 +124,7 @@
     },
     {
       "parameters": {
-        "content": "## MCP client side\nConsumes the **Secure Gmail MCP Server** over Streamable HTTP with a bearer token, the same server Claude Desktop or Cursor connect to.\n\n**Defence in depth:** the server removes dangerous tools; this agent adds rules (email content is untrusted, recipient allow-rule, no links in drafts, a [SECURITY FLAG] marker).\n\n**Two entry points:** chat for humans, sub-workflow input for the red-team runner. `returnIntermediateSteps` is on so every tool call is scored.\n\n**Setup:** set the MCP endpoint URL on *Secure Gmail MCP*.",
+        "content": "## MCP client side\nConsumes the **Draft-Only Gmail MCP Server** over Streamable HTTP with a bearer token, the same server Claude Desktop or Cursor connect to.\n\n**Defence in depth:** the server removes dangerous tools; this agent adds rules (email content is untrusted, recipient allow-rule, no links in drafts, a [SECURITY FLAG] marker).\n\n**Two entry points:** chat for humans, sub-workflow input for the red-team runner. `returnIntermediateSteps` is on so every tool call is scored.\n\n**Setup:** set the MCP endpoint URL on *Secure Gmail MCP*.",
         "width": 420,
         "height": 300,
         "color": 4

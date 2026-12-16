@@ -1,10 +1,10 @@
-# Secure Gmail MCP Server
+# Draft-Only Gmail MCP Server
 
 **An MCP server that lets AI agents work in a Gmail inbox without being able to leak or destroy it, plus the client agent and a 20-case red-team golden set that proves it.**
 
 Built with n8n · Model Context Protocol · Gmail API · Claude via OpenRouter · Langfuse tracing · self-hosted on a Docker VPS behind Traefik.
 
-![tests](https://github.com/simplyfai-tech/secure-gmail-mcp-server/actions/workflows/test.yml/badge.svg)
+![tests](https://github.com/simplyfai-tech/gmail-mcp-draft-only/actions/workflows/test.yml/badge.svg)
 
 ---
 
@@ -130,3 +130,7 @@ The idea started from n8n's community "Gmail MCP Server" template, which exposes
 **Sasidhar Hari:** test and validation engineering leader moving agentic AI from proof of concept to production. Ten years building release gates for vehicle software at Ford, Scout Motors and GM; now applying the same discipline to AI agents. [LinkedIn](https://www.linkedin.com/in/sasidharhari)
 
 MIT licensed.
+
+## Legal
+
+Independent personal project, not affiliated with or endorsed by Google, n8n or Anthropic. Gmail is a trademark of Google LLC. You run it with your own Google Cloud OAuth app, under Google's API terms; no Google or n8n code is included here, only n8n workflow definitions.

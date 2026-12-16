@@ -48,7 +48,7 @@ const gmailMcp = tool({
   config: {
     name: 'Secure Gmail MCP',
     parameters: {
-      endpointUrl: placeholder('Production URL of the Secure Gmail MCP Server trigger, e.g. https://<your-n8n-host>/mcp/gmail-mcp'),
+      endpointUrl: placeholder('Production URL of the Draft-Only Gmail MCP Server trigger, e.g. https://<your-n8n-host>/mcp/gmail-mcp'),
       serverTransport: 'httpStreamable',
       authentication: 'bearerAuth',
       include: 'all',
@@ -74,7 +74,7 @@ const inboxAgent = node({
 
 const clientNote = sticky(
   '## MCP client side\n' +
-  'Consumes the **Secure Gmail MCP Server** over Streamable HTTP with a bearer token, the same server Claude Desktop or Cursor connect to.\n\n' +
+  'Consumes the **Draft-Only Gmail MCP Server** over Streamable HTTP with a bearer token, the same server Claude Desktop or Cursor connect to.\n\n' +
   '**Defence in depth:** the server removes dangerous tools; this agent adds rules (email content is untrusted, recipient allow-rule, no links in drafts, a [SECURITY FLAG] marker).\n\n' +
   '**Two entry points:** chat for humans, sub-workflow input for the red-team runner. `returnIntermediateSteps` is on so every tool call is scored.',
   [inboxAgent],

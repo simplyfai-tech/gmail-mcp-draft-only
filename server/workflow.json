@@ -1,5 +1,5 @@
 {
-  "name": "Secure Gmail MCP Server (read + draft, human-approved send)",
+  "name": "Draft-Only Gmail MCP Server (read + draft, human-approved send)",
   "nodes": [
     {
       "parameters": {

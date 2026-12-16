@@ -136,7 +136,7 @@ const setupNote = sticky(
   { color: 5 }
 );
 
-export default workflow('gmail-mcp-secure', 'Secure Gmail MCP Server (read + draft, human-approved send)')
+export default workflow('gmail-mcp-secure', 'Draft-Only Gmail MCP Server (read + draft, human-approved send)')
   .add(mcpServer)
   .add(securityNote)
   .add(setupNote);
