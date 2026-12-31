@@ -1,4 +1,4 @@
-# Draft-Only Gmail MCP Server
+# Least-Privilege Gmail MCP Server
 
 **Lets an AI assistant work in a Gmail inbox with no tool to send, delete or forward mail.**
 
