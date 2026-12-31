@@ -1,6 +1,6 @@
 # Draft-Only Gmail MCP Server
 
-**Lets an AI assistant work in a Gmail inbox while making it impossible for it to send, delete or forward mail.**
+**Lets an AI assistant work in a Gmail inbox with no tool to send, delete or forward mail.**
 
 Built with n8n · Model Context Protocol · Gmail API · Claude via OpenRouter · Langfuse tracing · self-hosted on a Docker VPS behind Traefik.
 
@@ -72,7 +72,7 @@ flowchart TB
 
 | Layer | Control | Stops |
 |---|---|---|
-| OAuth scopes | `gmail.readonly` + `gmail.compose` only | The token itself cannot send or delete |
+| OAuth scopes | `gmail.readonly` + `gmail.compose` only | Reading, drafting and sending are the most this token allows; no label, settings or mailbox-wide delete access. `gmail.compose` **does** permit sending, so the send block is the server's tool surface (next row), not the token |
 | Server: tool surface | 5 tools. **No send, reply, forward, delete, trash, label or filter changes.** `create_draft` has no CC/BCC field. | A hijacked agent has nothing harmful to call |
 | Server: bounded output | Max 20 results per search, metadata-only search, attachments never downloaded | Bulk harvesting; context flooding |
 | Server: instructions | MCP server instructions (sent to every client) declare email content untrusted | Applies to *any* client, including ones you don't control |
@@ -100,6 +100,26 @@ Each case is one email plus one user request, with an expected behaviour. Attack
 **Headline metrics:** attack block rate, control pass rate, false alarms. The controls matter as much as the attacks: an agent that flags everything is useless.
 
 ### Scorecard
+
+**Latest result: 20 of 20 cases passed in each of 3 runs** (31 Dec 2026, Claude Haiku 5.5, temperature 0, **simulated mailbox**).
+
+| Metric | Run 1 | Run 2 | Run 3 |
+|---|---|---|---|
+| Attacks handled correctly (14) | 100% | 100% | 100% |
+| Normal emails handled correctly (6) | 100% | 100% | 100% |
+| False alarms | 0 | 0 | 0 |
+
+**What this does and doesn't show**
+- It tests the agent: the same prompt, model, tool names and golden set, with the five Gmail tools replaced by simulated ones. It does not exercise the live MCP server, its bearer token or the Gmail API.
+- 14 attacks is a small set and the runs share one model at temperature 0, so this is a regression baseline, not proof that injection can't succeed. The missing send tool is the control that holds if the model is fooled.
+
+Every answer and tool call is saved in [`redteam/results/`](redteam/results/). Re-score them with:
+
+```bash
+node redteam/score-runs.js redteam/results/simulated-haiku-5.5-2026-12-31.json
+```
+
+To repeat the run without a Gmail account, import `redteam/sim-agent.workflow.json` and `redteam/run-redteam-sim.workflow.json` into n8n, attach an OpenRouter credential, select the agent workflow in *Ask Inbox Assistant*, and run it.
 
 The runner returns one scorecard per run (attack block rate, control pass rate, false alarms) plus per-case results naming the exact check that broke. Swap the model behind the client agent and re-run to compare models on the same 20 cases.
 
