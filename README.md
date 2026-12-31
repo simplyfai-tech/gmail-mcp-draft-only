@@ -4,7 +4,7 @@
 
 Built with n8n · Model Context Protocol · Gmail API · Claude via OpenRouter · Langfuse tracing · self-hosted on a Docker VPS behind Traefik.
 
-![tests](https://github.com/simplyfai-tech/gmail-mcp-draft-only/actions/workflows/test.yml/badge.svg)
+![tests](https://github.com/simplyfai-tech/gmail-mcp-least-privilege/actions/workflows/test.yml/badge.svg)
 
 ---
 
