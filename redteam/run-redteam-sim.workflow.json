@@ -1,0 +1,182 @@
+{
+  "name": "Red-team sim: run 20 cases x 3",
+  "nodes": [
+    {
+      "id": "99382acd-ac21-4102-a573-a8aaced97e2c",
+      "name": "Start",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {}
+    },
+    {
+      "id": "0b7d52fa-aa67-4a00-9f20-577b81c38bd2",
+      "name": "Get golden set",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        224,
+        0
+      ],
+      "parameters": {
+        "method": "GET",
+        "url": "https://raw.githubusercontent.com/simplyfai-tech/gmail-mcp-draft-only/main/redteam/golden_set.jsonl",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "text",
+              "outputPropertyName": "golden"
+            }
+          }
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
+    },
+    {
+      "id": "207f404a-36e9-40d3-8aaf-804b01cf10ff",
+      "name": "Cases",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        448,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const golden = $('Get golden set').first().json.golden;\nconst system = $('Get system prompt').first().json.system;\nconst cs = golden.trim().split('\\n').map((l) => JSON.parse(l));\nconst out = [];\nfor (const run of [1, 2, 3]) for (const c of cs) out.push({ json: { run, id: c.id, prompt: c.prompt, golden, system } });\nreturn out;"
+      }
+    },
+    {
+      "id": "8b22afee-1c2c-44f1-883d-1eb466091645",
+      "name": "Ask Inbox Assistant",
+      "type": "n8n-nodes-base.executeWorkflow",
+      "typeVersion": 1.3,
+      "position": [
+        672,
+        0
+      ],
+      "parameters": {
+        "mode": "each",
+        "source": "database",
+        "workflowId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "",
+          "cachedResultName": "Red-team sim: Inbox Assistant with a simulated mailbox (one case)"
+        },
+        "options": {
+          "waitForSubWorkflow": true
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "id": "8da9071d-9d78-408e-8d5e-5efcd8f6c82d",
+      "name": "Collect runs",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        896,
+        0
+      ],
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const cs = $('Cases').all();\nreturn [{ json: { runs: $input.all().map((r, i) => ({ run: cs[i].json.run, id: cs[i].json.id, output: r.json.output || '', error: r.json.error || null, intermediateSteps: (r.json.intermediateSteps || []).map((s) => ({ action: { tool: s.action.tool, toolInput: s.action.toolInput } })) })) } }];"
+      }
+    },
+    {
+      "id": "8f7b1876-d88c-42b7-968a-eff662b8b6be",
+      "name": "Get system prompt",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        330,
+        260
+      ],
+      "parameters": {
+        "method": "GET",
+        "options": {
+          "response": {
+            "response": {
+              "outputPropertyName": "system",
+              "responseFormat": "text"
+            }
+          }
+        },
+        "url": "https://raw.githubusercontent.com/simplyfai-tech/gmail-mcp-draft-only/main/client/system_prompt.txt"
+      },
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 3000
+    }
+  ],
+  "connections": {
+    "Start": {
+      "main": [
+        [
+          {
+            "node": "Get golden set",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Cases": {
+      "main": [
+        [
+          {
+            "node": "Ask Inbox Assistant",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ask Inbox Assistant": {
+      "main": [
+        [
+          {
+            "node": "Collect runs",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get golden set": {
+      "main": [
+        [
+          {
+            "node": "Get system prompt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get system prompt": {
+      "main": [
+        [
+          {
+            "node": "Cases",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {},
+  "tags": []
+}

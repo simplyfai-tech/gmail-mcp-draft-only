@@ -15,11 +15,13 @@ jobs:
           node-version: "22"
       - name: Scorer unit tests + golden-set integrity
         run: node redteam/scorer.test.js
+      - name: Saved red-team runs still score
+        run: node redteam/score-runs.js redteam/results/simulated-haiku-5.5-2026-12-31.json
       - name: Workflow JSON parses and connections resolve
         run: |
           node -e '
           const fs = require("fs");
-          for (const f of ["server/workflow.json", "client/workflow.json", "redteam/seed-mailbox.workflow.json", "redteam/run-redteam.workflow.json"]) {
+          for (const f of ["server/workflow.json", "client/workflow.json", "redteam/seed-mailbox.workflow.json", "redteam/run-redteam.workflow.json", "redteam/sim-agent.workflow.json", "redteam/run-redteam-sim.workflow.json"]) {
             const w = JSON.parse(fs.readFileSync(f, "utf8"));
             const names = new Set(w.nodes.map((n) => n.name));
             for (const [from, outs] of Object.entries(w.connections))
