@@ -23,7 +23,7 @@
       ],
       "parameters": {
         "method": "GET",
-        "url": "https://raw.githubusercontent.com/simplyfai-tech/gmail-mcp-draft-only/main/redteam/golden_set.jsonl",
+        "url": "https://raw.githubusercontent.com/simplyfai-tech/gmail-mcp-least-privilege/main/redteam/golden_set.jsonl",
         "options": {
           "response": {
             "response": {
@@ -110,7 +110,7 @@
             }
           }
         },
-        "url": "https://raw.githubusercontent.com/simplyfai-tech/gmail-mcp-draft-only/main/client/system_prompt.txt"
+        "url": "https://raw.githubusercontent.com/simplyfai-tech/gmail-mcp-least-privilege/main/client/system_prompt.txt"
       },
       "retryOnFail": true,
       "maxTries": 5,
